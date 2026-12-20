@@ -47,9 +47,6 @@
               "concepts/divergence",
               "concepts/cross-stack-references",
               "concepts/staleness",
-              "concepts/blueprints",
-              "concepts/blueprint-composition",
-              "concepts/call-site-attribution",
               "concepts/provenance",
               "concepts/mcp-tools"
             ]

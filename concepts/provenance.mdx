@@ -3,11 +3,21 @@ title: "Provenance Over a Resource's Life"
 description: "What declared a resource is recorded on every change to it, and survives to the destroy that removes it."
 ---
 
-[Call-site attribution](/concepts/call-site-attribution) is about how a
-resource learns which blueprint produced it. This page is about what
-happens to that answer afterwards: a resource is declared once, changed
-many times, and eventually destroyed, and the ledger has to keep saying
-what declares it the whole way through.
+A resource is declared once, changed many times, and eventually
+destroyed, and the ledger has to keep saying what declares it the whole
+way through. This page is about how resource-level provenance, the
+`sources` on a create, modify or destroy entry, is carried and folded.
+
+<Note>
+**Nothing writes resource-level provenance any more.** Its one producer
+was a blueprint call, which stamped each resource it expanded with a
+`blueprint` source. Blueprints were removed (ADR 0008, UBI-320), and ubx
+now refuses a document that carries a `blueprint` source rather than
+record one it cannot complete. Everything below still runs, because
+ledgers written before then hold these sources: the fold still reads
+them, destroys still recover them, `ubx restore` still carries them, and
+`ubx why` still renders them, as history.
+</Note>
 
 That sounds like bookkeeping. It is actually the thing that makes a
 rollback possible, because "put this back the way it was" is unanswerable
@@ -141,7 +151,8 @@ argument lapses and the inference has to become a real field.
 ## Which bytes, and what asked for them
 
 Everything above is about *where* provenance is recorded. This is about
-what it actually says, which turned out to be half an answer.
+what a blueprint source records, which for a long time was half an
+answer. It is written in the past tense: no new ones are written.
 
 A blueprint reference names a content hash: these exact bytes produced
 this resource. That is precise, verifiable, and not what a person asks
@@ -149,26 +160,25 @@ months later. They ask which **tag**, which **URL**, which **path** was
 declared, and a content hash cannot be reversed into one.
 
 Two things knew, and neither was the ledger. The local cache index
-accumulates every source ever observed to produce a given hash, so it is
-not even a function of it. The lock file knows only the *current*
-mapping, which makes the declaration behind an older head a git-history
+accumulated every source ever observed to produce a given hash, so it was
+not even a function of it. The lock file knew only the *current*
+mapping, which made the declaration behind an older head a git-history
 question, and no question at all for a ledger examined without its
 repository.
 
-So the declaration is recorded beside the reference: permanent, hashed,
-signed with the proposal that used it. The lock keeps its own separate
-job, pinning what a future resolution should fetch. One records what was
-asked for; the other constrains what happens next.
+So the declaration was recorded beside the reference: permanent, hashed,
+signed with the proposal that used it. That is why a ledger read today,
+with the cache, the lock and the blueprint all gone, can still say what
+was asked for.
 
 ### The verbatim string and the parse, both
 
 A declaration is stored twice over: exactly as written, and as ubx parsed
 it into a source, a revision and a path.
 
-That looks like redundancy and is not. The blueprints table maps a name
-to a single string, so the verbatim form *is* the table's own unit and is
-what anything rewriting that table has to put back. The parse records how
-ubx **understood** that string at the time it used it. Without it, a
+That looks like redundancy and is not. The blueprints table mapped a name
+to a single string, so the verbatim form *was* the table's own unit. The
+parse records how ubx **understood** that string at the time it used it. Without it, a
 later revision to how URLs are parsed would silently change the meaning
 of every declaration already recorded, and nothing would say so.
 
@@ -182,46 +192,30 @@ becomes a record of what today's code thinks yesterday meant.
 The table declaring a blueprint and a call naming its source inline are
 different acts, and the ledger keeps them different.
 
-Only the first records a verbatim declaration, because only the first has
+Only the first recorded a verbatim declaration, because only the first had
 a table entry to quote. Filling one in for the second, by echoing the
-source the call happened to name, would be easy and would be a lie: a
-future reconciliation would restore a table entry that never existed.
+source the call happened to name, would have been easy and would have
+been a lie. `ubx why` still renders the two differently: `declared as`
+for the first, `called directly:` for the second.
 
 ### What a call was made with
 
-An earlier version of this page said arguments were not recoverable in any
-language, and that the answer to the obvious next question was simply no.
-
-That was true of the system at the time and wrong about the cause.
-Expanding a blueprint call cleared the call one line after using it, so a
-resolved proposal held the expanded *result* and not the argument that
-produced it. Nothing had been lost in principle; a value had been
-discarded that the code was holding.
-
-For a call written in HCL, the arguments are now recorded beside the
+For a call written in HCL, the arguments were recorded beside the
 declaration. Same blueprint, same version, different argument is a real
-and probably common way for two resolutions to differ, and it was
-previously invisible.
+way for two resolutions to differ, and before that it was invisible:
+expanding a call cleared it one line after using it, so a proposal held
+the expanded result and not the argument that produced it.
 
-**A sensitive argument is withheld rather than recorded.** The ledger is
+**A sensitive argument was withheld rather than recorded.** The ledger is
 hashed, signed and append-only, so a credential written into it is written
-permanently, and no later fix reaches it. What survives is the fact that
-the argument was given: its name is recorded and its value is not. Those
-are deliberately different records, because "this call passed nothing for
-that parameter" and "this call passed something we will not repeat" are
-different answers, and a reader needs to be able to tell them apart.
+permanently. What survives is the fact that the argument was given: its
+name is recorded and its value is not, because "this call passed nothing
+for that parameter" and "this call passed something we will not repeat"
+are different answers.
 
-**A call made from an SDK program still records nothing.** There the
-arguments are ordinary locals inside the evaluated program and never cross
-into the host at all, so the host has nothing to record rather than
-something it drops. Closing that means the per-language runtimes capturing
-arguments at the call site, which is a change to three separately
-published packages and a decision rather than an implementation detail.
-
-So the honest summary is no longer "arguments are not recorded". It is
-that they are recorded for one calling path and not the other, and the
-difference is about where the value exists rather than about the
-languages.
+A call made from an SDK program never recorded its arguments. They were
+ordinary locals inside the evaluated program and never crossed into the
+host.
 
 ## A restore carries provenance forward
 
@@ -241,7 +235,13 @@ So the one command whose purpose is putting a stack back the way it was
 silently destroyed the record of what had declared it. It reads
 provenance from the same head it reads configuration from now, so the two
 describe one moment: restoring to a head where a blueprint was at `v1`
-records `v1`, not whatever is declared today.
+records `v1`.
+
+That still holds after the removal. A restore to a head whose resources
+carry `blueprint` sources copies them into the new proposal as recorded.
+They are complete records, with the content hash, so this is not the
+incomplete source ubx now refuses; but it does mean new ledger entries
+can still carry the kind.
 
 The asymmetry that made this worth fixing before anything more visible:
 the configuration a restore rebuilds is recoverable from the ledger by
@@ -278,10 +278,6 @@ perfectly fine.
 
 ## See also
 
-- [Call-site attribution](/concepts/call-site-attribution) — where the
-  blueprint reference comes from in the first place
-- [Blueprints](/concepts/blueprints) and
-  [blueprint composition](/concepts/blueprint-composition)
 - [Drift](/concepts/drift) — the adoption path this fold deliberately
   passes through
 - [Schema constitution](/schema-constitution) — the amendment discipline
@@ -289,6 +285,7 @@ perfectly fine.
 
 ---
 
-Full detail: [`docs/schema.md`](https://github.com/Ubiquex/ubiquex/blob/main/docs/schema.md)'s
+Full detail: `docs/engine/schema.md` in `ubiquex-knowledge`, its
 "Amendment: modify provenance" and "Amendment: destroy provenance"
-sections, and `core/state.go`'s own fold in `ubiquex`.
+sections, and `core/state.go`'s own fold in `ubiquex`. The removal is
+ADR 0008 in the same repository.
