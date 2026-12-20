@@ -23,7 +23,7 @@ on this repo; it is read, never generated from.
 - `schema-constitution.mdx`: the proposal and IR schema, hashing rules
 - `repository-map.mdx`: what every repo in the org is and why it exists
 - `provider-system.mdx`: hand-written vs. dynamic providers
-- `sdk-and-codegen.mdx`: the multi-language SDK monorepo, blueprints
+- `sdk-and-codegen.mdx`: the multi-language SDK monorepo
 - `docs-pipeline.mdx`: the artifact model, golden pages, the coverage check
 - `workflows.mdx`: real, sequenced operational flows across repos
 - `decisions.mdx`: design decisions that live in Linear history, not
@@ -32,7 +32,7 @@ on this repo; it is read, never generated from.
   lying, publish exit statuses lying, and the other real traps found
   this project's own way)
 - `concepts/`: one page per core mechanism (ledger, resolver, executor,
-  IR, proposal, drift, staleness, cross-stack references, blueprints)
+  IR, proposal, drift, staleness, cross-stack references, provenance)
 - `sync-state.json`, `scripts/check_drift.py`: the drift-detection
   mechanism, see "How it's maintained" below
 

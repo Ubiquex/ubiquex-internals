@@ -12,7 +12,7 @@ product documentation for a different audience. Coordinating repo:
 
 Source docs stay in the repo that owns them — `docs/architecture.md`,
 `docs/schema.md`, `docs/plan.md`, `docs/resolver.md`, `docs/executor.md`,
-`docs/blueprint.md`, `docs/sdk.md`, and real source files like
+`docs/sdk.md`, and real source files like
 `sdk/codegen/ir/ir.go` in `ubiquex`; `internal/snapshot/*.go` in
 `ubx-provider-dynamic` — next to the code they describe. They are the
 canonical source for exact implementation detail; the `ubiquex` design

@@ -3,33 +3,6 @@
     "approval/loopback.go": {
       "concepts/mcp-tools.mdx": "6f6504bd642466c4827f6013826854cd4ecd0d5a"
     },
-    "blueprint/callsite.go": {
-      "concepts/call-site-attribution.mdx": "d751121d7a2ca131c63366e640838b435c6832c3"
-    },
-    "blueprint/contentstore.go": {
-      "concepts/blueprints.mdx": "d751121d7a2ca131c63366e640838b435c6832c3"
-    },
-    "blueprint/deps.go": {
-      "concepts/blueprints.mdx": "b4bf63c43ed6e01aa7663f5d145db498b18f79fd"
-    },
-    "blueprint/invoke.go": {
-      "concepts/provenance.mdx": "faba8bbda6b611fee207185c6ce049036d6549d3"
-    },
-    "blueprint/package.go": {
-      "concepts/blueprints.mdx": "9feb5d126fc8ff6fc7824d09df5d5071e4e33a06"
-    },
-    "blueprint/stacklock.go": {
-      "concepts/blueprints.mdx": "f9db5432fde304f43a8bad79be45b6db415046f8"
-    },
-    "blueprint/tsdeps.go": {
-      "concepts/blueprints.mdx": "f6319a540c1e1a857b309b269777ce225084d797"
-    },
-    "blueprint/tslock.go": {
-      "concepts/blueprints.mdx": "f9db5432fde304f43a8bad79be45b6db415046f8"
-    },
-    "cli/blueprintreconcile.go": {
-      "concepts/restore.mdx": "faba8bbda6b611fee207185c6ce049036d6549d3"
-    },
     "cli/divergencenote.go": {
       "concepts/divergence.mdx": "5963ce9726aa42ff79f179cd853e8ed4693af2d6"
     },
@@ -57,10 +30,6 @@
       "concepts/staleness.mdx": "5ff43b0b45129cff9990682edf5e5fd97a70afb6",
       "overview.mdx": "5ff43b0b45129cff9990682edf5e5fd97a70afb6"
     },
-    "docs/blueprint.md": {
-      "concepts/blueprint-composition.mdx": "9a935a09a2cea143258d065eada83b31178b4e02",
-      "concepts/blueprints.mdx": "9a935a09a2cea143258d065eada83b31178b4e02"
-    },
     "docs/executor.md": {
       "architecture.mdx": "d751121d7a2ca131c63366e640838b435c6832c3",
       "concepts/executor.mdx": "d751121d7a2ca131c63366e640838b435c6832c3"
@@ -87,9 +56,6 @@
       "provider-system.mdx": "5ff43b0b45129cff9990682edf5e5fd97a70afb6",
       "sdk-and-codegen.mdx": "5ff43b0b45129cff9990682edf5e5fd97a70afb6"
     },
-    "goeval/workspace.go": {
-      "concepts/blueprints.mdx": "d751121d7a2ca131c63366e640838b435c6832c3"
-    },
     "provider/resolvedynamicproviderversion.go": {
       "provider-system.mdx": "d751121d7a2ca131c63366e640838b435c6832c3"
     },
@@ -98,12 +64,6 @@
     },
     "sdk/codegen/ir/ir.go": {
       "sdk-and-codegen.mdx": "71e7d7799d5cdd4faa371ac039dc3444d987db3d"
-    },
-    "tseval/importmap.go": {
-      "concepts/blueprints.mdx": "f6319a540c1e1a857b309b269777ce225084d797"
-    },
-    "tseval/lock.go": {
-      "concepts/blueprints.mdx": "9feb5d126fc8ff6fc7824d09df5d5071e4e33a06"
     }
   },
   "ubx-provider-dynamic": {
@@ -140,11 +100,6 @@
     },
     "scripts/check_sdk_pins.py": {
       "docs-pipeline.mdx": "8052889de38a252e9444fe94d38f21fb36874eab"
-    }
-  },
-  "ubx-sdk-go": {
-    "runtime/callsite.go": {
-      "concepts/call-site-attribution.mdx": "374c45baaeade7407af039496af90cf575664d77"
     }
   }
 }
